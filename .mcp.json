@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "repo-harness": {
+      "command": "node",
+      "args": [
+        "./scripts/repo-harness-mcp.mjs",
+        "mcp"
+      ]
+    }
+  }
+}

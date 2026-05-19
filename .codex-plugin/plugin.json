@@ -1,0 +1,46 @@
+{
+  "name": "repo-harness",
+  "version": "0.2.0",
+  "description": "Repository harness workflows for large codebases: audit AGENTS, ignore rules, codebase maps, and language-scoped MCP setup.",
+  "author": {
+    "name": "repo-harness contributors",
+    "url": "https://github.com/CHANGGELY/repo-harness"
+  },
+  "homepage": "https://github.com/CHANGGELY/repo-harness",
+  "repository": "https://github.com/CHANGGELY/repo-harness",
+  "license": "MIT",
+  "keywords": [
+    "repository",
+    "harness",
+    "large-codebase",
+    "codex",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Repo Harness",
+    "shortDescription": "Audit and bootstrap large repositories before coding",
+    "longDescription": "Repo Harness helps Codex and other agents enter large codebases cleanly by checking layered AGENTS guidance, ignore rules, codebase maps, nested project boundaries, and language-scoped MCP setup before work begins.",
+    "developerName": "repo-harness contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CHANGGELY/repo-harness",
+    "privacyPolicyURL": "https://github.com/CHANGGELY/repo-harness",
+    "termsOfServiceURL": "https://github.com/CHANGGELY/repo-harness",
+    "defaultPrompt": [
+      "Audit this repository's harness before coding",
+      "Generate or refresh the repo-local mcpls.toml",
+      "Check ignore rules and language-scoped MCP setup"
+    ],
+    "brandColor": "#4F46E5",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg",
+    "screenshots": []
+  }
+}
