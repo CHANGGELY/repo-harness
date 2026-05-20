@@ -30,7 +30,8 @@ repo-harness/
 
 ## 安装
 
-默认安装方式是软链接，适合源码开源后继续本地修改。你改 clone 下来的源码，Codex 看到的插件也会同步变化。
+默认安装方式是软链接，适合源码开源后继续本地修改。插件内容会放到 `~/plugins/repo-harness`，而索引仍写入 `~/.agents/plugins/marketplace.json`。
+如果当前系统不允许创建软链接，安装脚本会自动退回为复制安装。
 
 ```bash
 git clone https://github.com/CHANGGELY/repo-harness.git
@@ -40,7 +41,7 @@ cd repo-harness
 
 安装脚本会做两件事：
 
-1. 把当前源码目录链接到 `~/.agents/plugins/plugins/repo-harness`
+1. 把当前源码目录链接到 `~/plugins/repo-harness`
 2. 创建或更新 `~/.agents/plugins/marketplace.json`
 
 如果你不想用软链接，而是想装一份拷贝：
@@ -55,11 +56,11 @@ cd repo-harness
 ./install.sh --force
 ```
 
-安装完成后，建议重开一个 Codex 会话，让命令列表和 MCP 工具重新加载。
+安装完成后，建议重开一个 Codex 会话，让技能列表和 MCP 工具重新加载。
 
 ## 使用
 
-推荐方式是在目标仓库根目录里直接让 Codex 调这个插件的 MCP 工具：
+推荐方式是在目标仓库根目录里直接让 Codex 调这个插件的 MCP 工具。对 AI 来说，真正的入口是 `$repo-harness` 技能和下面两个工具：
 
 - `audit_repo`
 - `bootstrap_repo`
@@ -68,8 +69,8 @@ CLI 兜底方式：
 
 ```bash
 cd /path/to/your/repo
-node ~/.agents/plugins/plugins/repo-harness/scripts/repo-harness-mcp.mjs audit_repo
-node ~/.agents/plugins/plugins/repo-harness/scripts/repo-harness-mcp.mjs bootstrap_repo
+node ~/plugins/repo-harness/scripts/repo-harness-mcp.mjs audit_repo
+node ~/plugins/repo-harness/scripts/repo-harness-mcp.mjs bootstrap_repo
 ```
 
 `bootstrap_repo` 的行为是：

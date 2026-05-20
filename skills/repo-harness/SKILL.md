@@ -1,6 +1,6 @@
 ---
 name: repo-harness
-description: Audit and bootstrap repository harnesses for large codebases. Use when a repository needs AGENTS layering, noise exclusion, a codebase map, or language-scoped MCP setup before coding begins.
+description: Audit and bootstrap repository harnesses for large codebases. Use when a repository needs AGENTS layering, noise exclusion, a codebase map, or language-scoped MCP setup before coding begins, or when Codex should call the `audit_repo` / `bootstrap_repo` MCP tools.
 ---
 
 # Repo Harness
@@ -9,7 +9,8 @@ description: Audit and bootstrap repository harnesses for large codebases. Use w
 
 - Run this before large-codebase work.
 - Prefer it when the repo lacks clear root instructions, ignores too much noise, or needs a short map of subprojects.
-- Use the slash commands in `commands/` or the MCP tools `audit_repo` / `bootstrap_repo`.
+- Prefer the MCP tools `audit_repo` / `bootstrap_repo`.
+- Use the slash commands in `commands/` only as human-facing shortcuts.
 
 ## What to check
 

@@ -13,6 +13,7 @@ function parseArgs(argv) {
     mode: "link",
     force: false,
     marketplaceDir: path.join(os.homedir(), ".agents", "plugins"),
+    pluginsDir: path.join(os.homedir(), "plugins"),
     repoRoot: defaultRepoRoot,
   };
 
@@ -25,6 +26,11 @@ function parseArgs(argv) {
     }
     if (arg === "--marketplace-dir") {
       options.marketplaceDir = path.resolve(argv[index + 1] ?? options.marketplaceDir);
+      index += 1;
+      continue;
+    }
+    if (arg === "--plugins-dir") {
+      options.pluginsDir = path.resolve(argv[index + 1] ?? options.pluginsDir);
       index += 1;
       continue;
     }
@@ -89,8 +95,23 @@ async function installTarget(targetDir, repoRoot, mode, force) {
   }
 
   if (mode === "link") {
-    await fs.symlink(repoRoot, targetDir, "dir");
-    return "linked";
+    try {
+      await fs.symlink(repoRoot, targetDir, "dir");
+      return "linked";
+    } catch (error) {
+      if (!["EPERM", "EEXIST", "EXDEV"].includes(error?.code)) {
+        throw error;
+      }
+      await fs.cp(repoRoot, targetDir, {
+        recursive: true,
+        force: true,
+        filter(source) {
+          const base = path.basename(source);
+          return base !== ".git" && base !== ".DS_Store";
+        },
+      });
+      return "copied-fallback";
+    }
   }
 
   await fs.cp(repoRoot, targetDir, {
@@ -164,11 +185,10 @@ async function main() {
   const manifest = await loadManifest(options.repoRoot);
   const pluginName = manifest.name;
   const category = manifest.interface?.category ?? "Productivity";
-  const pluginsDir = path.join(options.marketplaceDir, "plugins");
-  const targetDir = path.join(pluginsDir, pluginName);
+  const targetDir = path.join(options.pluginsDir, pluginName);
   const marketplacePath = path.join(options.marketplaceDir, "marketplace.json");
 
-  await ensureDir(pluginsDir);
+  await ensureDir(options.pluginsDir);
   const installState = await installTarget(targetDir, options.repoRoot, options.mode, options.force);
   await updateMarketplace(marketplacePath, pluginName, category);
 
@@ -178,6 +198,7 @@ async function main() {
         pluginName,
         repoRoot: options.repoRoot,
         marketplacePath,
+        pluginsDir: options.pluginsDir,
         installedPath: targetDir,
         mode: options.mode,
         status: installState,

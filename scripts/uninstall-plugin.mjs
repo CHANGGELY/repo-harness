@@ -11,6 +11,7 @@ const defaultRepoRoot = path.resolve(scriptDir, "..");
 function parseArgs(argv) {
   const options = {
     marketplaceDir: path.join(os.homedir(), ".agents", "plugins"),
+    pluginsDir: path.join(os.homedir(), "plugins"),
     repoRoot: defaultRepoRoot,
   };
 
@@ -18,6 +19,11 @@ function parseArgs(argv) {
     const arg = argv[index];
     if (arg === "--marketplace-dir") {
       options.marketplaceDir = path.resolve(argv[index + 1] ?? options.marketplaceDir);
+      index += 1;
+      continue;
+    }
+    if (arg === "--plugins-dir") {
+      options.pluginsDir = path.resolve(argv[index + 1] ?? options.pluginsDir);
       index += 1;
       continue;
     }
@@ -65,7 +71,7 @@ async function main() {
   const options = parseArgs(process.argv.slice(2));
   const manifest = await loadManifest(options.repoRoot);
   const pluginName = manifest.name;
-  const installedPath = path.join(options.marketplaceDir, "plugins", pluginName);
+  const installedPath = path.join(options.pluginsDir, pluginName);
   const marketplacePath = path.join(options.marketplaceDir, "marketplace.json");
 
   const removedMarketplaceEntry = await updateMarketplace(marketplacePath, pluginName);
@@ -79,6 +85,7 @@ async function main() {
       {
         pluginName,
         marketplacePath,
+        pluginsDir: options.pluginsDir,
         installedPath,
         removedMarketplaceEntry,
         removedInstalledPath,

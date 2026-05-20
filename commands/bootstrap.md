@@ -19,13 +19,13 @@ description: Audit a repository's harness and generate a repo-local mcpls.toml f
 
 ## Commands
 
-Prefer the plugin MCP tool `bootstrap_repo`.
+Prefer the plugin MCP tool `bootstrap_repo`. The AI-facing entry is the `repo-harness` skill; this file is a human-facing shortcut.
 
 CLI fallback after installation:
 
 ```bash
 cd /path/to/repo
-node ~/.agents/plugins/plugins/repo-harness/scripts/repo-harness-mcp.mjs bootstrap_repo
+node ~/plugins/repo-harness/scripts/repo-harness-mcp.mjs bootstrap_repo
 ```
 
 The script writes missing root `AGENTS.md`, `README.md`, `.rgignore`, `.ignore`, then refreshes `mcpls.toml` in the current repository root and prints a compact JSON summary.

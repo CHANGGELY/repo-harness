@@ -16,13 +16,13 @@ description: Audit a repository's harness files, ignore rules, and nested projec
 
 ## Commands
 
-Prefer the plugin MCP tool `audit_repo`.
+Prefer the plugin MCP tool `audit_repo`. The AI-facing entry is the `repo-harness` skill; this file is a human-facing shortcut.
 
 CLI fallback after installation:
 
 ```bash
 cd /path/to/repo
-node ~/.agents/plugins/plugins/repo-harness/scripts/repo-harness-mcp.mjs audit_repo
+node ~/plugins/repo-harness/scripts/repo-harness-mcp.mjs audit_repo
 ```
 
 ## Verification

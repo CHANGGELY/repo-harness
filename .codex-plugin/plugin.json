@@ -1,6 +1,6 @@
 {
   "name": "repo-harness",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Repository harness workflows for large codebases: audit AGENTS, ignore rules, codebase maps, and language-scoped MCP setup.",
   "author": {
     "name": "repo-harness contributors",
